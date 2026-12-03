@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jason Carroll's professional portfolio, education, experience, projects, and analytical skills.">
+  <title>Jason Carroll | Professional Portfolio</title>
+
+  <style>
+    :root {
+      --navy: #172b43;
+      --blue: #315b7d;
+      --light-blue: #eaf0f5;
+      --background: #f7f8fa;
+      --white: #ffffff;
+      --text: #293747;
+      --muted: #697888;
+      --border: #e2e7ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 17px 0;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    /* Header */
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 85px 0;
+    }
+
+    .hero-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-text {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: #b6c9da;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 62px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .headline {
+      font-size: 19px;
+      color: #d0dce7;
+      margin-bottom: 28px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: var(--white);
+      color: var(--navy);
+      padding: 11px 23px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .hero-button:hover {
+      background: var(--light-blue);
+    }
+
+    .profile-photo {
+      width: 210px;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+
+    /* General sections */
+
+    section {
+      padding: 70px 0;
+      scroll-margin-top: 25px;
+    }
+
+    section:nth-of-type(even) {
+      background: var(--white);
+    }
+
+    .section-heading {
+      font-size: 28px;
+      color: var(--navy);
+      letter-spacing: -0.7px;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    /* About */
+
+    .about-text {
+      max-width: 800px;
+      font-size: 16px;
+      color: #526171;
+    }
+
+    /* Experience */
+
+    .experience-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 27px;
+      margin-bottom: 20px;
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 5px;
+    }
+
+    .experience-item h3 {
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    .location {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .position {
+      color: var(--blue);
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0 15px;
+    }
+
+    .experience-item ul {
+      padding-left: 20px;
+      color: #526171;
+      font-size: 14px;
+    }
+
+    .experience-item li {
+      padding: 3px 0;
+    }
+
+    /* Education */
+
+    .education-card {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 25px;
+      margin-bottom: 18px;
+    }
+
+    .education-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .education-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .detail {
+      background: var(--light-blue);
+      color: var(--blue);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    /* Skills */
+
+    .skills-group {
+      margin-bottom: 25px;
+    }
+
+    .skills-group h3 {
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 13px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: var(--light-blue);
+      color: var(--blue);
+      border: 1px solid #dce5ed;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: block;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(23,43,67,0.08);
+    }
+
+    .project-number {
+      color: var(--blue);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 750;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 20px;
+    }
+
+    /* Contact */
+
+    .contact-section {
+      background: var(--navy) !important;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact-section .section-heading {
+      color: var(--white);
+    }
+
+    .contact-section .section-subtitle {
+      color: #c1cfdb;
+    }
+
+    .linkedin-button {
+      display: inline-block;
+      padding: 12px 25px;
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .linkedin-button:hover {
+      background: var(--light-blue);
+    }
+
+    /* Footer */
+
+    footer {
+      background: #102237;
+      color: #b6c3cf;
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+    }
+
+    /* Mobile responsiveness */
+
+    @media (max-width: 700px) {
+      .nav-content {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 13px;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+      }
+
+      .profile-photo {
+        width: 165px;
+        height: 165px;
+      }
+
+      h1 {
+        font-size: 43px;
+      }
+
+      .headline {
+        font-size: 16px;
+      }
+
+      section {
+        padding: 50px 0;
+      }
+
+      .experience-header {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .location {
+        white-space: normal;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-item {
+        padding: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-content">
+      <a href="#" class="logo">Jason Carroll</a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <p class="eyebrow">Professional Portfolio</p>
+        <h1>Jason Carroll</h1>
+        <p class="headline">
+          Finance Student | FinTech | Business Analytics & Data Analysis
+        </p>
+        <a href="#experience" class="hero-button">Explore My Experience</a>
+      </div>
+
+      <img
+        class="profile-photo"
+        src="https://github.com/user-attachments/assets/f1d76d5f-eaa8-4e54-b262-696450ae97de"
+        alt="Jason Carroll"
+      >
+    </div>
+  </header>
+
+  <!-- About Me -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-heading">About Me</h2>
+      <p class="section-subtitle">Background & Professional Interests</p>
+
+      <p class="about-text">
+        I am a Finance student at the University of Delaware pursuing a
+        Bachelor of Science in Finance with a minor in FinTech. Through
+        experiences in financial services, trading operations, and management,
+        I have developed an understanding of financial markets, analytical
+        processes, and business operations. I am interested in applying my
+        financial and technical knowledge to data analysis and business
+        decision-making.
+      </p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-heading">Experience</h2>
+      <p class="section-subtitle">Professional & Leadership Experience</p>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3>Merrill Lynch, Pierce, Fenner & Smith Inc.</h3>
+            <p class="position">Summer Immersion Program</p>
+          </div>
+          <span class="location">Yardley, PA</span>
+        </div>
+
+        <p class="date">June 2026 – August 2026</p>
+
+        <ul>
+          <li>Evaluated investment and portfolio construction, cash flow management, net worth analysis, and financial stability.</li>
+          <li>Developed an understanding of investment management, retirement planning, tax strategies, and estate planning.</li>
+          <li>Gained insight into client relationship management and identifying financial objectives.</li>
+          <li>Collaborated with industry professionals in financial planning and wealth management.</li>
+        </ul>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3>Miami International Holdings, Inc.</h3>
+            <p class="position">Trading Operations Intern</p>
+          </div>
+          <span class="location">Princeton, NJ</span>
+        </div>
+
+        <p class="date">June 2025 – August 2025</p>
+
+        <ul>
+          <li>Supported daily trading operations across options, equities, and futures markets while gaining exposure to exchange infrastructure and market mechanics.</li>
+          <li>Monitored trade activity and investigated client inquiries to resolve discrepancies and ensure accurate transaction processing.</li>
+          <li>Collaborated with analysts and operations professionals to review market trends and exchange activity.</li>
+          <li>Presented strategic analysis during the firm's Roadshow Pitch Competition, highlighting competitive positioning in derivatives and equities.</li>
+        </ul>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3>Thomas Sweet Ice Cream Shop</h3>
+            <p class="position">Manager</p>
+          </div>
+          <span class="location">Princeton, NJ</span>
+        </div>
+
+        <p class="date">July 2022 – August 2024</p>
+
+        <ul>
+          <li>Supervised and trained employees to maintain efficient store operations and deliver high-quality customer service.</li>
+          <li>Managed daily cash reconciliation, deposits, and opening and closing procedures.</li>
+          <li>Oversaw inventory management and coordinated special-order fulfillment.</li>
+          <li>Addressed customer concerns and resolved operational issues in a fast-paced retail environment.</li>
+        </ul>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3>Youth Travel and Little League</h3>
+            <p class="position">Baseball Coach</p>
+          </div>
+          <span class="location">West Windsor, NJ</span>
+        </div>
+
+        <p class="date">April 2022 – November 2023</p>
+
+        <ul>
+          <li>Planned and led practices for a youth travel baseball team of approximately 15 players.</li>
+          <li>Developed game strategies and assisted with in-game decisions and player development.</li>
+          <li>Communicated with parents and league staff regarding schedules, expectations, and player progress.</li>
+          <li>Promoted teamwork, accountability, and a positive competitive environment.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-heading">Education</h2>
+      <p class="section-subtitle">Academic Background & Certifications</p>
+
+      <div class="education-card">
+        <h3>University of Delaware</h3>
+        <p>Newark, DE</p>
+        <p>Bachelor of Science in Finance, Minor in FinTech</p>
+        <p>Expected Graduation: May 2027</p>
+
+        <div class="education-details">
+          <span class="detail">GPA: 3.636</span>
+          <span class="detail">Dean's List: Spring 2024</span>
+          <span class="detail">Dean's List: Fall 2024</span>
+          <span class="detail">Dean's List: Fall 2025</span>
+          <span class="detail">Dean's List: Spring 2026</span>
+        </div>
+      </div>
+
+      <div class="education-card">
+        <h3>Certifications</h3>
+        <p>Securities Industry Essentials (SIE) – FINRA</p>
+        <p>August 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-heading">Skills</h2>
+      <p class="section-subtitle">Technical Tools & Business Applications</p>
+
+      <div class="skills-group">
+        <h3>Financial & Analytical Tools</h3>
+        <div class="tags">
+          <span class="tag">Excel</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">RStudio</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <h3>Microsoft Office</h3>
+        <div class="tags">
+          <span class="tag">Excel</span>
+          <span class="tag">Access</span>
+          <span class="tag">Word</span>
+          <span class="tag">Outlook</span>
+          <span class="tag">PowerPoint</span>
+        </div>
+      </div>
+
+      <div class="skills-group">
+        <h3>Google Workspace</h3>
+        <div class="tags">
+          <span class="tag">Google Docs</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Google Slides</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-heading">My Projects</h2>
+      <p class="section-subtitle">Selected Projects & Work</p>
+
+      <div class="projects-grid">
+
+        <a href="projects/project-1.html" class="project-card">
+          <p class="project-number">Project 01</p>
+          <h3>My First Project</h3>
+          <p>Explore my first project and its associated work.</p>
+          <span class="project-link">View Project →</span>
+        </a>
+
+        <a href="projects/project-2.html" class="project-card">
+          <p class="project-number">Project 02</p>
+          <h3>My Second Project</h3>
+          <p>Explore my second project and its associated work.</p>
+          <span class="project-link">View Project →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-heading">Contact</h2>
+      <p class="section-subtitle">
+        Connect with me professionally.
+      </p>
+
+      <a
+        href="https://www.linkedin.com/in/jason-carroll11jc/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="linkedin-button"
+      >
+        Connect on LinkedIn →
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Jason Carroll. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
