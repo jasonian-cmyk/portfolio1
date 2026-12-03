@@ -3,7 +3,8 @@
 **Finance student · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
-(Your photo goes here.)
+<img width="200" alt="NewYorkYankees_caplogo" src="https://github.com/user-attachments/assets/f1d76d5f-eaa8-4e54-b262-696450ae97de" />
+
 
 ## About me
 
