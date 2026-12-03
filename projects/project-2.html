@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jason Carroll's random forest machine learning project.">
+  <title>Can a Team of Trees Beat One Tree? | Jason Carroll</title>
+
+  <style>
+    :root {
+      --navy: #172b43;
+      --blue: #315b7d;
+      --light-blue: #eaf0f5;
+      --background: #f7f8fa;
+      --white: #ffffff;
+      --text: #293747;
+      --muted: #697888;
+      --border: #e2e7ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(900px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 19px 0;
+    }
+
+    .back-link {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 650;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--navy);
+    }
+
+    /* Project Header */
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 75px 0;
+    }
+
+    .eyebrow {
+      color: #b6c9da;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 6vw, 53px);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      max-width: 700px;
+      margin-bottom: 17px;
+    }
+
+    .hero-description {
+      color: #d0dce7;
+      font-size: 17px;
+      max-width: 650px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 7px 13px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 5px;
+      color: #e1eaf1;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    /* Main Content */
+
+    main {
+      padding: 55px 0 75px;
+    }
+
+    .intro {
+      margin-bottom: 30px;
+    }
+
+    .intro h2 {
+      color: var(--navy);
+      font-size: 25px;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Cards */
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .card-label {
+      color: var(--blue);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 750;
+      margin-bottom: 10px;
+    }
+
+    .project-card h2 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: #526171;
+      font-size: 15px;
+    }
+
+    /* Tools */
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .tool-tag {
+      background: var(--light-blue);
+      color: var(--blue);
+      border: 1px solid #dce5ed;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #102237;
+      color: #b6c3cf;
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+    }
+
+    /* Mobile Responsiveness */
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 55px 0;
+      }
+
+      h1 {
+        font-size: 37px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      main {
+        padding: 40px 0 55px;
+      }
+
+      .project-card {
+        padding: 22px;
+      }
+
+      .project-card h2 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Back to Portfolio -->
+  <nav>
+    <div class="container">
+      <a href="../index.html" class="back-link">
+        ← Back to my portfolio
+      </a>
+    </div>
+  </nav>
+
+  <!-- Project Header -->
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Project 02 | Machine Learning</p>
+
+      <h1>Can a Team of Trees Beat One Tree?</h1>
+
+      <p class="hero-description">
+        Exploring whether a random forest can predict customer churn
+        more accurately than a single decision tree.
+      </p>
+
+      <span class="hero-tag">
+        Python · Random Forest · Customer Churn
+      </span>
+    </div>
+  </header>
+
+  <!-- Project Details -->
+  <main>
+    <div class="container">
+
+      <div class="intro">
+        <h2>Project Overview</h2>
+        <p>
+          An overview of the business question, analysis, findings, and tools.
+        </p>
+      </div>
+
+      <!-- Business Question -->
+      <article class="project-card">
+        <p class="card-label">01 · Business Question</p>
+        <h2>What Was I Trying to Solve?</h2>
+        <p>
+          Can we predict customer churn more accurately than with a
+          single decision tree?
+        </p>
+      </article>
+
+      <!-- What I Did -->
+      <article class="project-card">
+        <p class="card-label">02 · What I Did</p>
+        <h2>Methodology</h2>
+        <p>
+          I trained a random forest: hundreds of decision trees that
+          each vote, and the majority wins.
+        </p>
+      </article>
+
+      <!-- What I Found -->
+      <article class="project-card">
+        <p class="card-label">03 · What I Found</p>
+        <h2>Key Findings</h2>
+        <p>
+          The forest was more accurate on new customers than one tree,
+          because the trees' mistakes cancel out.
+        </p>
+      </article>
+
+      <!-- Why It Matters -->
+      <article class="project-card">
+        <p class="card-label">04 · Why It Matters</p>
+        <h2>Business Implications</h2>
+        <p>
+          Better predictions mean the company calls the right customers
+          and wastes less money.
+        </p>
+      </article>
+
+      <!-- Tools -->
+      <article class="project-card">
+        <p class="card-label">05 · Tools</p>
+        <h2>Technologies Used</h2>
+
+        <div class="tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">scikit-learn</span>
+          <span class="tool-tag">RandomForestClassifier</span>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Jason Carroll. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
